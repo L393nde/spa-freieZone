@@ -3,60 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>In Bearbeitung</title>
+  <title>&#8203;</title>
   <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100vh; min-height: 100dvh;
-      display: grid; place-items: center;
-      overflow: hidden;
-      background: #16213a; color: #16213a;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
-    img { width: min(60vw, 320px); height: auto; }
-    .banner {
-      position: fixed; left: -10%; bottom: 12%;
-      width: 120%; padding: 1rem;
-      transform: rotate(-4deg);
-      background: #ffc400;
-      border-block: 10px solid transparent;
-      border-image: repeating-linear-gradient(45deg, #111 0 14px, #ffc400 14px 28px) 10;
-      border-width: 10px 0;
-      text-align: center; font-weight: 800;
-      font-size: clamp(1.3rem, 4vw, 2.2rem);
-    }
-
-    @import url("https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&display=swap");
-    body { background: linear-gradient(#6fc3f0, #ffe2ae); font-family: "Pixelify Sans", monospace; color: #3b2314; }
-    main { position: relative; z-index: 1; margin-bottom: 12vh; }
-    .banner { position: static; width: auto; transform: none; margin-top: 1.5rem; padding: .8rem 1.5rem;
-      background: #e8b96a; border: 6px solid #6b4327; border-image: none; box-shadow: 6px 6px 0 #3b231455; }
-    .boden { position: fixed; bottom: 0; left: 0; width: 100%; height: clamp(110px, 24vh, 240px);
-      background: url(boden.svg) bottom / cover no-repeat; image-rendering: pixelated; }
-
-    body { overflow-x: hidden; overflow-y: auto; align-content: start; padding: 2rem 1rem 30vh;
-      background: url(kachel.svg) 0 0 / 64px; }
-    main { margin: 0 0 2rem; text-align: center; }
-    img { width: min(40vw, 200px); }
-    .games { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; max-width: 900px; }
-    .karte { position: relative; width: 180px; aspect-ratio: 3/4; overflow: hidden; cursor: pointer;
-      border: 6px solid #6b4327; background: #e8b96a; box-shadow: 6px 6px 0 #0006; transition: transform .2s; }
+    body { min-height: 100vh; padding: 3rem 1.5rem; color: #e9f4f1; font-family: "Pixelify Sans", system-ui, sans-serif;
+      background-color: #0f2029;
+      background-image:
+        radial-gradient(ellipse 90% 60% at 50% 0, #2b6c6e88, transparent),
+        conic-gradient(#ffffff06 25%, transparent 0 50%, #ffffff06 0 75%, transparent 0);
+      background-size: 100% 100%, 64px 64px; background-attachment: fixed, scroll; }
+    main { display: flex; justify-content: center; margin-bottom: 3rem; }
+    .logo { width: min(50vw, 220px); aspect-ratio: 1; object-fit: cover; border-radius: 50%;
+      border: 5px solid #e8b96a; box-shadow: 0 0 45px #4fd1c566; }
+    .games { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; max-width: 1400px; margin: 0 auto; }
+    @media (max-width: 1000px) { .games { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { body { padding: 2rem 1rem; } .games { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; } }
+    .karte { position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer; border-radius: 10px;
+      background: #18323d; border: 2px solid #ffffff1f; box-shadow: 0 10px 25px #0008; transition: transform .2s, border-color .2s; }
     .karte > img { width: 100%; height: 100%; object-fit: cover; }
-    .info { position: absolute; inset: 0; padding: .8rem; background: #3b2314ee; color: #fff; opacity: 0;
-      transition: opacity .2s; font: 14px/1.4 system-ui, sans-serif; overflow: auto; }
-    .karte:hover, .karte:focus { transform: translateY(-8px); }
-    .karte:hover .info, .karte:focus .info { opacity: 1; }
     .karte > strong { display: grid; place-items: center; height: 100%; padding: .5rem; text-align: center; font-size: 1.5rem; }
+    .info { position: absolute; inset: 0; padding: 1rem; overflow: auto; background: #0b1a22ee; opacity: 0;
+      transition: opacity .2s; font: 14px/1.5 system-ui, sans-serif; }
+    .info h3 { color: #e8b96a; margin-bottom: .5rem; }
+    .info p { margin-bottom: .4rem; }
+    .karte:hover, .karte:focus { transform: translateY(-6px); border-color: #e8b96a; }
+    .karte:hover .info, .karte:focus .info { opacity: 1; }
   </style>
 </head>
 <body>
   <main>
-    <img src="logo.svg" alt="Logo" style="display:block;margin:auto">
-    <div class="banner">In Bearbeitung</div>
+    <img class="logo" src="logo.svg" alt="Logo">
   </main>
   <section class="games" id="games"></section>
-  <div class="boden"></div>
   <script src="games.js"></script>
   <script>
     for (const g of GAMES) {
